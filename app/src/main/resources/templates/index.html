@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | Meu Projeto</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+        }
+
+        .data {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #ffcc00;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffdd33;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🏠 Home do Projeto</h1>
+
+    <p th:text="${frase}">
+        Frase aleatória aqui
+    </p>
+
+    <div class="data">
+        Hoje é <span th:text="${data}">data</span>
+    </div>
+
+    <button onclick="alert('Spring Boot tá vivo! 🔥')">
+        Clique aqui
+    </button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login com OTP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        .login-container {
+            width: 350px;
+            margin: 100px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .btn-otp {
+            background: #6c757d;
+            color: #fff;
+            border: none;
+        }
+        .btn-login {
+            background: #007bff;
+            color: #fff;
+            border: none;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Login com OTP</h2>
+
+    <!-- Mensagens -->
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+
+    <!-- Form principal -->
+    <form th:action="@{/otp/auth}" method="post">
+        <label for="username">Usuário</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="otp">Código OTP</label>
+        <input type="text" id="otp" name="otp">
+
+        <button type="submit" class="btn-login">
+            Entrar
+        </button>
+    </form>
+
+    <!-- Botão separado para gerar OTP -->
+    <form th:action="@{/otp/generate}" method="post">
+        <input  name="username" 
+               th:value="${username}">
+        <button type="submit" class="btn-otp">
+            Gerar código
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

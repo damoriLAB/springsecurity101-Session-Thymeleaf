@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-info span {
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 24px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .card p {
+            font-size: 2rem;
+            margin: 10px 0 0;
+            color: #2563eb;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        button {
+            background: #ef4444;
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📊 Dashboard</h1>
+
+    <div class="user-info">
+        <span th:text="${name}">usuario</span>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</header>
+
+<div class="container">
+
+    <h2>Visão geral</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Usuários</h3>
+            <p>128</p>
+        </div>
+
+        <div class="card">
+            <h3>Pedidos</h3>
+            <p>54</p>
+        </div>
+
+        <div class="card">
+            <h3>Faturamento</h3>
+            <p>R$ 12.450</p>
+        </div>
+
+        <div class="card">
+            <h3>Status</h3>
+            <p>OK</p>
+        </div>
+    </div>
+
+    <footer>
+        Dashboard mock • Spring Boot + Thymeleaf
+    </footer>
+
+</div>
+
+</body>
+</html>
